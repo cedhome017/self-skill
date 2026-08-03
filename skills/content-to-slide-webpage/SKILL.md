@@ -11,8 +11,8 @@ Turn source material into a self-contained Traditional Chinese slide webpage. Pr
 
 Read [workflow-phases.md](references/workflow-phases.md) and execute three gated phases in order. Do not begin a later phase until the previous phase passes its gate.
 
-1. **Analyze content and art direction.** Read [input-handling.md](references/input-handling.md), [content-schema.md](references/content-schema.md), and [visual-quality.md](references/visual-quality.md). Extract the source, create the slide outline, exact infographic copy, homepage brief, and topic-specific visual direction. Gate: content, terminology, structure, and art direction are internally consistent.
-2. **Generate and approve the infographic.** Create one AI-illustrated 16:9 overview with 4–7 nodes and 2–4 takeaways. When image generation is available, using it is mandatory. Prefer AI imagery plus exact-text correction or overlay. Inspect the final pixels and regenerate when the visual-quality gate fails. Gate: a 1600×900 image is factually correct, readable, visually rich, and approved for embedding.
+1. **Analyze content and art direction.** Read [input-handling.md](references/input-handling.md), [content-schema.md](references/content-schema.md), [overview-content-coverage.md](references/overview-content-coverage.md), and [visual-quality.md](references/visual-quality.md). Extract the source, create the slide outline, exact infographic copy, a source-section-to-infographic coverage matrix, homepage brief, and topic-specific visual direction. Gate: every essential source section is represented by readable text, terminology and node order are consistent, and art direction comes from the topic.
+2. **Generate and approve the infographic.** Create one AI-illustrated 16:9 visual outline with 4–7 primary nodes, secondary labels when needed, and 2–4 takeaways. When image generation is available, using it is mandatory. Prefer AI imagery plus exact-text correction or overlay. Inspect the final pixels, run the coverage and standalone-understanding tests, and regenerate when either content coverage or visual quality fails. Gate: a 1600×900 image is factually correct, readable, visually rich, and sufficient to explain the whole source at a glance.
 3. **Assemble and validate the HTML.** Read [homepage-layout.md](references/homepage-layout.md). Build the responsive left-outline/right-thumbnail homepage, 8–15 detailed slides, navigation, enlargement dialog, and offline packaging. Run the validators and [quality-checklist.md](references/quality-checklist.md). Delete temporary analysis, JSON, extracted media, prompts, and embedded image files; retain only the final HTML unless requested otherwise.
 
 Default to continuous mode: complete all three gates without interrupting the user. When the user asks to review stages, use checkpoint mode and pause after Phase 1 and Phase 2 for approval.
@@ -36,13 +36,13 @@ Default to continuous mode: complete all three gates without interrupting the us
 
 ## Overview infographic
 
-The overview is a required visual deliverable, not merely a semantic section. It must be a single composed image that lets a reader understand the complete source at a glance before opening the detailed slides. Do not substitute a collection of normal webpage cards.
+The overview is a required visual deliverable, not merely a semantic section. It must be a single composed visual outline that lets a reader understand the complete source at a glance before opening the detailed slides. Do not substitute a collection of normal webpage cards or a decorative concept poster.
 
 Treat `assets/references/overview-quality-reference.webp` as a quality bar for visual richness, hierarchy, topic-specific imagery, and polish. Do not copy its blue 3D style by default; derive a new art direction for every source.
 
 Choose one structure: `process` for operations, `timeline` for events, `comparison` for alternatives, `framework` for system parts, `cause-effect` for impacts and responses, or `overview` for parallel points.
 
-Include a title and one-line positioning statement, 4–7 nodes, truthful connectors, and 2–4 bottom takeaways. Keep the title to roughly 8–16 Chinese characters, node titles to 4–8, and node summaries to 8–20. Rework content if unreadable at mobile thumbnail size.
+Include a title and one-line positioning statement, 4–7 primary nodes, truthful connectors, and 2–4 bottom takeaways. Use secondary labels inside a node when the source has important subtopics, roles, stages, or application areas that must not disappear. Keep the title to roughly 8–16 Chinese characters and primary node titles to 4–8; keep summaries concise without sacrificing essential coverage. Rework hierarchy rather than deleting important sections when the thumbnail becomes crowded. Follow [overview-content-coverage.md](references/overview-content-coverage.md).
 
 Render the final overview at exactly 1600×900 when practical, and never below 1200 x 675. Mark the homepage image with `data-overview-image` and the enlargement trigger with `data-overview-enlarge`. Use a meaningful `alt`; never add a hidden or one-pixel image to satisfy validation. If generated text is inaccurate, regenerate or create a low-text illustrated plate and overlay verified typography. Do not abandon the AI-created visual layer merely to fix text.
 
@@ -86,6 +86,7 @@ Return the clickable absolute path to the HTML, selected style, infographic prod
 - Read [homepage-layout.md](references/homepage-layout.md) before assembling the HTML.
 - Read [quality-checklist.md](references/quality-checklist.md) before delivery.
 - Read [visual-quality.md](references/visual-quality.md) before generating and judging the overview infographic.
+- Read [overview-content-coverage.md](references/overview-content-coverage.md) before finalizing infographic copy and again during visual QA.
 - Run `scripts/validate_course_json.py` on temporary JSON.
 - Run `scripts/validate_single_html.py` on the final artifact.
 - Use `assets/templates/default.html` as a functional baseline, not a mandatory style.
