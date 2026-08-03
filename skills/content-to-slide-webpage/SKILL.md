@@ -1,6 +1,6 @@
 ---
 name: content-to-slide-webpage
-description: Convert pasted text, TXT, Markdown, PDF, DOCX, webpages, audio, video, or YouTube URLs into a content-adaptive, presentation-style interactive teaching webpage delivered as one offline HTML file. Use when Codex must extract and summarize source material, design an infographic overview, structure 8–15 teaching slides, render responsive slide navigation, apply a topic-appropriate visual style, or update an existing generated slide webpage. Temporary JSON may be used internally but must be deleted unless the user asks to keep it.
+description: Convert pasted text, TXT, Markdown, PDF, DOCX, webpages, audio, video, or YouTube URLs into a content-adaptive, presentation-style interactive teaching webpage delivered as one offline HTML file. Use when Codex must extract and summarize source material, create an AI-illustrated infographic overview, structure 8–15 teaching slides, render responsive slide navigation, apply a topic-appropriate visual style, or update an existing generated slide webpage. Temporary JSON may be used internally but must be deleted unless the user asks to keep it.
 ---
 
 # Content to Slide Webpage
@@ -15,8 +15,8 @@ Turn source material into a self-contained Traditional Chinese slide webpage. Pr
 4. Analyze purpose, audience, central question, important facts, causal links, sequence, limitations, and conclusions.
 5. Create a short analysis summary before authoring slides.
 6. Read [content-schema.md](references/content-schema.md) and form temporary course data.
-7. Choose the overview structure and a visual style based on the source, not on previous outputs.
-8. Create one genuine 16:9 overview infographic with 4–7 nodes and 2–4 takeaways. Deliver it as a 1600×900 raster image (PNG, JPEG, or WebP), embed it in the homepage, and reuse the same image in the enlargement dialog. Use the available image-generation skill, or compose a deterministic graphic and render it to a raster image. Inspect the final pixels for text, factual accuracy, cropping, and thumbnail readability. A CSS card row, ordinary flow boxes, decorative placeholder, tracking pixel, or unrelated image does not satisfy this requirement.
+7. Read [visual-quality.md](references/visual-quality.md). Choose the overview structure and visual direction from the source rather than copying a previous topic's style.
+8. Create one AI-illustrated 16:9 overview infographic with 4–7 nodes and 2–4 takeaways. When an image-generation capability is available, using it is mandatory. Prefer the hybrid workflow in `visual-quality.md`: generate the illustration-rich visual layer with AI, then correct or overlay exact text deterministically. Deliver a 1600×900 raster image, embed it in the homepage, and reuse it in the enlargement dialog. Inspect the final pixels and regenerate when the visual-quality gate fails. Do not silently replace AI imagery with a programmatically drawn flowchart.
 9. Render an 8–15 page offline HTML. Use `assets/templates/default.html` as a functional baseline when suitable; adapt its theme tokens and components to the content.
 10. Run `scripts/validate_course_json.py` when temporary JSON exists. Run `scripts/validate_single_html.py` on the finished HTML.
 11. Read [quality-checklist.md](references/quality-checklist.md) and complete content, interaction, responsive, accessibility, and offline checks.
@@ -43,11 +43,15 @@ Turn source material into a self-contained Traditional Chinese slide webpage. Pr
 
 The overview is a required visual deliverable, not merely a semantic section. It must be a single composed image that lets a reader understand the complete source at a glance before opening the detailed slides. Do not substitute a collection of normal webpage cards.
 
+Treat `assets/references/overview-quality-reference.webp` as a quality bar for visual richness, hierarchy, topic-specific imagery, and polish. Do not copy its blue 3D style by default; derive a new art direction for every source.
+
 Choose one structure: `process` for operations, `timeline` for events, `comparison` for alternatives, `framework` for system parts, `cause-effect` for impacts and responses, or `overview` for parallel points.
 
 Include a title and one-line positioning statement, 4–7 nodes, truthful connectors, and 2–4 bottom takeaways. Keep the title to roughly 8–16 Chinese characters, node titles to 4–8, and node summaries to 8–20. Rework content if unreadable at mobile thumbnail size.
 
-Render the final overview at exactly 1600×900 when practical, and never below 1200 x 675. Mark the homepage image with `data-overview-image` and the enlargement trigger with `data-overview-enlarge`. Use a meaningful `alt`; never add a hidden or one-pixel image to satisfy validation. If the image generator produces inaccurate text, rebuild the graphic with deterministic text rendering instead of accepting errors.
+Render the final overview at exactly 1600×900 when practical, and never below 1200 x 675. Mark the homepage image with `data-overview-image` and the enlargement trigger with `data-overview-enlarge`. Use a meaningful `alt`; never add a hidden or one-pixel image to satisfy validation. If generated text is inaccurate, regenerate or create a low-text illustrated plate and overlay verified typography. Do not abandon the AI-created visual layer merely to fix text.
+
+If image generation is unavailable, stop before authoring the infographic, explain that the visual result would be downgraded, and ask whether a deterministic fallback is acceptable. Use a fully programmatic infographic only after explicit user approval or when the user specifically requests that style.
 
 Derive the visual direction from topic, tone, audience, purpose, and recurring imagery. Adjust palette, contrast, typography, illustration medium, card geometry, texture, and connector style. Never reuse a previous style without re-analysis.
 
@@ -75,13 +79,14 @@ Natural-language style requests override defaults. From visual references, borro
 
 ## Output and reporting
 
-Return the clickable absolute path to the HTML, selected style, slide count, source timestamp where relevant, and unresolved uncertainty. State that temporary JSON was removed. Do not leave copied generation assets after embedding unless requested.
+Return the clickable absolute path to the HTML, selected style, infographic production method (`AI-generated`, `AI + exact-text overlay`, or approved fallback), slide count, source timestamp where relevant, and unresolved uncertainty. State that temporary JSON was removed. Do not leave copied generation assets after embedding unless requested.
 
 ## Resources
 
 - Read [input-handling.md](references/input-handling.md) for extraction and failures.
 - Read [content-schema.md](references/content-schema.md) before course-data work.
 - Read [quality-checklist.md](references/quality-checklist.md) before delivery.
+- Read [visual-quality.md](references/visual-quality.md) before generating and judging the overview infographic.
 - Run `scripts/validate_course_json.py` on temporary JSON.
 - Run `scripts/validate_single_html.py` on the final artifact.
 - Use `assets/templates/default.html` as a functional baseline, not a mandatory style.
