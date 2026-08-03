@@ -4,19 +4,18 @@
 
 ```json
 {
-  "schemaVersion": "1.1",
+  "schemaVersion": "1.2",
   "source": {"type": "webpage", "title": "來源標題", "reference": "https://example.com"},
   "theme": {"preset": "friendly-tech", "mode": "light"},
   "courseTitle": "課程名稱",
   "courseSubtitle": "課程簡介",
   "targetAudience": "適合對象",
-  "estimatedTime": "約 15 分鐘",
   "learningObjectives": ["目標一", "目標二", "目標三"],
   "chapters": []
 }
 ```
 
-前三個延伸欄位可省略。其餘頂層欄位必須存在。每章包含 `chapterId`、`chapterNumber`、`chapterTitle`、`chapterDescription`、`estimatedTime`、`slides`。章節與投影片 ID 必須唯一；每章第一頁為 `cover`，最後一頁為 `summary`。
+前三個延伸欄位可省略。其餘頂層欄位必須存在。不要加入來源未提供的預估閱讀時間、預估授課時間或其他時長欄位。每章包含 `chapterId`、`chapterNumber`、`chapterTitle`、`chapterDescription`、`slides`。章節與投影片 ID 必須唯一；每章第一頁為 `cover`，最後一頁為 `summary`。
 
 ## 頁面類型
 
@@ -31,6 +30,8 @@
 - `quiz`: `question`, `options`, `answer`, `explanation`。
 
 每頁另需唯一 `id` 與 `type`。可增加受控 `layout`，但只使用模板已支援的值。
+
+內容 JSON 描述語意，不負責修正視覺版面。`concept.content` 是導讀或小標題，`concept.bullets` 是項目；`example.situation`、`explanation`、`takeaway` 是三個並列語意區塊。字級、粗細、圖示同行、三欄或 2×2 排列，以及 CSS 作用域均由 HTML renderer 處理。不要為了解決字體或欄位寬度問題而擴充 Schema。
 
 ## 內容限制
 

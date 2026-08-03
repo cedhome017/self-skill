@@ -3,7 +3,7 @@ import json, sys
 from pathlib import Path
 
 TYPES = {"cover", "concept", "cards", "steps", "comparison", "example", "warning", "summary", "quiz"}
-TOP = ["courseTitle", "courseSubtitle", "targetAudience", "estimatedTime", "learningObjectives", "chapters"]
+TOP = ["courseTitle", "courseSubtitle", "targetAudience", "learningObjectives", "chapters"]
 
 def main():
     if len(sys.argv) != 2:
@@ -11,11 +11,13 @@ def main():
     path = Path(sys.argv[1])
     data = json.loads(path.read_text(encoding="utf-8-sig"))
     errors, ids = [], set()
+    if "estimatedTime" in data: errors.append("estimatedTime is not allowed; do not invent or display estimated duration")
     for key in TOP:
         if key not in data: errors.append(f"missing top-level field: {key}")
     chapters = data.get("chapters", [])
     if not isinstance(chapters, list) or not chapters: errors.append("chapters must be a non-empty array")
     for ci, chapter in enumerate(chapters, 1):
+        if "estimatedTime" in chapter: errors.append(f"chapter {ci}: estimatedTime is not allowed")
         cid = chapter.get("chapterId")
         if not cid: errors.append(f"chapter {ci}: missing chapterId")
         elif cid in ids: errors.append(f"duplicate id: {cid}")

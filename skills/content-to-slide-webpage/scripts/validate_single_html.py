@@ -38,9 +38,15 @@ def validate_overview(text, errors):
         errors.append("responsive homepage layout marker not found")
     if not re.search(r"<[a-z][^>]*\bdata-home-outline\b[^>]*>", text, re.I | re.S):
         errors.append("homepage outline marker not found")
+    omitted = re.search(r"<[a-z][^>]*\bdata-overview-omitted=[\"']text-instability[\"'][^>]*>", text, re.I | re.S)
     tag = re.search(r"<img\b(?=[^>]*\bdata-overview-image\b)[^>]*>", text, re.I | re.S)
+    if omitted:
+        if tag: errors.append("overview cannot be both omitted and embedded")
+        if re.search(r"<[a-z][^>]*\bdata-overview-enlarge\b[^>]*>", text, re.I | re.S):
+            errors.append("overview enlargement trigger must be absent when overview is omitted")
+        return
     if not tag:
-        errors.append("homepage <img data-overview-image> not found")
+        errors.append("homepage must contain either <img data-overview-image> or data-overview-omitted=\"text-instability\"")
         return
     src = re.search(r"\bsrc=[\"']data:image/(png|jpeg|webp);base64,([^\"']+)[\"']", tag.group(0), re.I | re.S)
     if not src:
@@ -73,6 +79,9 @@ def main():
     errors = [f"missing marker: {x}" for x in REQUIRED if x.lower() not in text.lower()]
     if re.search(r"__(?:[A-Z0-9_]+)__|\{\{[^}]+\}\}", text): errors.append("unresolved placeholder found")
     if re.search(r"<(?:link|script)[^>]+(?:href|src)=[\"']https?://", text, re.I): errors.append("external CSS or JavaScript dependency found")
+    if re.search(r'"estimatedTime"\s*:', text): errors.append("estimatedTime field found; remove invented reading or teaching time")
+    if re.search(r'<[^>]*class=["\'][^"\']*home-point[^"\']*["\'][^>]*>[^<]*(?:約\s*)?\d+\s*分鐘', text, re.I):
+        errors.append("homepage estimated duration label found")
     validate_overview(text, errors)
     if not re.search(r"回到?(?:簡報|課程)?首頁|回首頁", text): errors.append("home navigation label not found")
     if errors:
