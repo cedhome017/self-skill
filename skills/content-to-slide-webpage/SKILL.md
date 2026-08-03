@@ -9,18 +9,13 @@ Turn source material into a self-contained Traditional Chinese slide webpage. Pr
 
 ## Required workflow
 
-1. Inspect the input and identify its source type.
-2. Read [input-handling.md](references/input-handling.md) and extract the main content.
-3. Normalize the source, record uncertainties, and separate source facts from inference.
-4. Analyze purpose, audience, central question, important facts, causal links, sequence, limitations, and conclusions.
-5. Create a short analysis summary before authoring slides.
-6. Read [content-schema.md](references/content-schema.md) and form temporary course data.
-7. Read [visual-quality.md](references/visual-quality.md). Choose the overview structure and visual direction from the source rather than copying a previous topic's style.
-8. Create one AI-illustrated 16:9 overview infographic with 4–7 nodes and 2–4 takeaways. When an image-generation capability is available, using it is mandatory. Prefer the hybrid workflow in `visual-quality.md`: generate the illustration-rich visual layer with AI, then correct or overlay exact text deterministically. Deliver a 1600×900 raster image, embed it in the homepage, and reuse it in the enlargement dialog. Inspect the final pixels and regenerate when the visual-quality gate fails. Do not silently replace AI imagery with a programmatically drawn flowchart.
-9. Render an 8–15 page offline HTML. Use `assets/templates/default.html` as a functional baseline when suitable; adapt its theme tokens and components to the content.
-10. Run `scripts/validate_course_json.py` when temporary JSON exists. Run `scripts/validate_single_html.py` on the finished HTML.
-11. Read [quality-checklist.md](references/quality-checklist.md) and complete content, interaction, responsive, accessibility, and offline checks.
-12. Embed all required data and media, delete temporary JSON and project-bound temporary images, and retain only `<主題>_互動教學網頁.html` unless the user explicitly asks for intermediate files.
+Read [workflow-phases.md](references/workflow-phases.md) and execute three gated phases in order. Do not begin a later phase until the previous phase passes its gate.
+
+1. **Analyze content and art direction.** Read [input-handling.md](references/input-handling.md), [content-schema.md](references/content-schema.md), and [visual-quality.md](references/visual-quality.md). Extract the source, create the slide outline, exact infographic copy, homepage brief, and topic-specific visual direction. Gate: content, terminology, structure, and art direction are internally consistent.
+2. **Generate and approve the infographic.** Create one AI-illustrated 16:9 overview with 4–7 nodes and 2–4 takeaways. When image generation is available, using it is mandatory. Prefer AI imagery plus exact-text correction or overlay. Inspect the final pixels and regenerate when the visual-quality gate fails. Gate: a 1600×900 image is factually correct, readable, visually rich, and approved for embedding.
+3. **Assemble and validate the HTML.** Read [homepage-layout.md](references/homepage-layout.md). Build the responsive left-outline/right-thumbnail homepage, 8–15 detailed slides, navigation, enlargement dialog, and offline packaging. Run the validators and [quality-checklist.md](references/quality-checklist.md). Delete temporary analysis, JSON, extracted media, prompts, and embedded image files; retain only the final HTML unless requested otherwise.
+
+Default to continuous mode: complete all three gates without interrupting the user. When the user asks to review stages, use checkpoint mode and pause after Phase 1 and Phase 2 for approval.
 
 ## Source fidelity
 
@@ -60,6 +55,8 @@ Derive the visual direction from topic, tone, audience, purpose, and recurring i
 - Produce one directly openable HTML with embedded CSS, JavaScript, course data, and essential media.
 - Do not require a server, external font, CDN, or network request for normal viewing.
 - Provide homepage, the required raster overview, enlargement dialog, chapter access, previous/next, progress, fullscreen, keyboard arrows, and touch swipe.
+- On desktop, use a two-column homepage with the concise outline on the left and the 16:9 overview thumbnail on the right. On narrow screens, switch to one column and place the overview before the outline. Follow [homepage-layout.md](references/homepage-layout.md).
+- Mark the homepage wrapper with `data-home-layout` and its concise outline block with `data-home-outline` so the required information architecture can be validated.
 - Put the actual overview data URI directly on an `<img data-overview-image>` in the homepage. Reuse that exact image in the enlargement dialog; do not use a placeholder, hidden pixel, CSS-only substitute, or unrelated image.
 - Make the top-left logo and short title one keyboard-accessible control that returns home from every slide.
 - Add meaningful labels, visible focus, adequate contrast, and `prefers-reduced-motion` handling.
@@ -85,6 +82,8 @@ Return the clickable absolute path to the HTML, selected style, infographic prod
 
 - Read [input-handling.md](references/input-handling.md) for extraction and failures.
 - Read [content-schema.md](references/content-schema.md) before course-data work.
+- Read [workflow-phases.md](references/workflow-phases.md) before starting any conversion.
+- Read [homepage-layout.md](references/homepage-layout.md) before assembling the HTML.
 - Read [quality-checklist.md](references/quality-checklist.md) before delivery.
 - Read [visual-quality.md](references/visual-quality.md) before generating and judging the overview infographic.
 - Run `scripts/validate_course_json.py` on temporary JSON.

@@ -34,6 +34,10 @@ def image_size(mime, data):
     return None
 
 def validate_overview(text, errors):
+    if not re.search(r"<[a-z][^>]*\bdata-home-layout\b[^>]*>", text, re.I | re.S):
+        errors.append("responsive homepage layout marker not found")
+    if not re.search(r"<[a-z][^>]*\bdata-home-outline\b[^>]*>", text, re.I | re.S):
+        errors.append("homepage outline marker not found")
     tag = re.search(r"<img\b(?=[^>]*\bdata-overview-image\b)[^>]*>", text, re.I | re.S)
     if not tag:
         errors.append("homepage <img data-overview-image> not found")
@@ -58,7 +62,7 @@ def validate_overview(text, errors):
         errors.append(f"overview image is {width}x{height}; minimum is {MIN_WIDTH}x{MIN_HEIGHT}")
     if abs(width / height - 16 / 9) > 0.03:
         errors.append(f"overview image ratio is {width}:{height}; expected 16:9")
-    if not re.search(r"\bdata-overview-enlarge\b", text, re.I):
+    if not re.search(r"<[a-z][^>]*\bdata-overview-enlarge\b[^>]*>", text, re.I | re.S):
         errors.append("overview enlargement trigger not found")
 
 def main():
