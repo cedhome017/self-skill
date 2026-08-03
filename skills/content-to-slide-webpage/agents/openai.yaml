@@ -1,4 +1,4 @@
 interface:
   display_name: "內容轉簡報式網頁"
   short_description: "將文章、文件、網頁與影音轉成單一離線互動簡報網頁"
-  default_prompt: "Use $content-to-slide-webpage to turn this source into a single offline interactive slide webpage."
+  default_prompt: "Use $content-to-slide-webpage to turn this source into a single offline interactive slide webpage with a genuine 16:9 overview infographic on the homepage."

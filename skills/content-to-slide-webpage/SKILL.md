@@ -16,7 +16,7 @@ Turn source material into a self-contained Traditional Chinese slide webpage. Pr
 5. Create a short analysis summary before authoring slides.
 6. Read [content-schema.md](references/content-schema.md) and form temporary course data.
 7. Choose the overview structure and a visual style based on the source, not on previous outputs.
-8. Create one 16:9 overview infographic with 4–7 nodes and 2–4 takeaways. If generating a raster visual, use the available image-generation skill and inspect the result for text and factual accuracy.
+8. Create one genuine 16:9 overview infographic with 4–7 nodes and 2–4 takeaways. Deliver it as a 1600×900 raster image (PNG, JPEG, or WebP), embed it in the homepage, and reuse the same image in the enlargement dialog. Use the available image-generation skill, or compose a deterministic graphic and render it to a raster image. Inspect the final pixels for text, factual accuracy, cropping, and thumbnail readability. A CSS card row, ordinary flow boxes, decorative placeholder, tracking pixel, or unrelated image does not satisfy this requirement.
 9. Render an 8–15 page offline HTML. Use `assets/templates/default.html` as a functional baseline when suitable; adapt its theme tokens and components to the content.
 10. Run `scripts/validate_course_json.py` when temporary JSON exists. Run `scripts/validate_single_html.py` on the finished HTML.
 11. Read [quality-checklist.md](references/quality-checklist.md) and complete content, interaction, responsive, accessibility, and offline checks.
@@ -41,9 +41,13 @@ Turn source material into a self-contained Traditional Chinese slide webpage. Pr
 
 ## Overview infographic
 
+The overview is a required visual deliverable, not merely a semantic section. It must be a single composed image that lets a reader understand the complete source at a glance before opening the detailed slides. Do not substitute a collection of normal webpage cards.
+
 Choose one structure: `process` for operations, `timeline` for events, `comparison` for alternatives, `framework` for system parts, `cause-effect` for impacts and responses, or `overview` for parallel points.
 
 Include a title and one-line positioning statement, 4–7 nodes, truthful connectors, and 2–4 bottom takeaways. Keep the title to roughly 8–16 Chinese characters, node titles to 4–8, and node summaries to 8–20. Rework content if unreadable at mobile thumbnail size.
+
+Render the final overview at exactly 1600×900 when practical, and never below 1200 x 675. Mark the homepage image with `data-overview-image` and the enlargement trigger with `data-overview-enlarge`. Use a meaningful `alt`; never add a hidden or one-pixel image to satisfy validation. If the image generator produces inaccurate text, rebuild the graphic with deterministic text rendering instead of accepting errors.
 
 Derive the visual direction from topic, tone, audience, purpose, and recurring imagery. Adjust palette, contrast, typography, illustration medium, card geometry, texture, and connector style. Never reuse a previous style without re-analysis.
 
@@ -51,7 +55,8 @@ Derive the visual direction from topic, tone, audience, purpose, and recurring i
 
 - Produce one directly openable HTML with embedded CSS, JavaScript, course data, and essential media.
 - Do not require a server, external font, CDN, or network request for normal viewing.
-- Provide homepage, enlargeable overview, chapter access, previous/next, progress, fullscreen, keyboard arrows, and touch swipe.
+- Provide homepage, the required raster overview, enlargement dialog, chapter access, previous/next, progress, fullscreen, keyboard arrows, and touch swipe.
+- Put the actual overview data URI directly on an `<img data-overview-image>` in the homepage. Reuse that exact image in the enlargement dialog; do not use a placeholder, hidden pixel, CSS-only substitute, or unrelated image.
 - Make the top-left logo and short title one keyboard-accessible control that returns home from every slide.
 - Add meaningful labels, visible focus, adequate contrast, and `prefers-reduced-motion` handling.
 - Escape source text. Render unknown page types through a safe fallback and report them.
