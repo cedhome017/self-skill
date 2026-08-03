@@ -12,8 +12,8 @@ Turn source material into a self-contained Traditional Chinese slide webpage. Pr
 Read [workflow-phases.md](references/workflow-phases.md) and execute three gated phases in order. Do not begin a later phase until the previous phase passes its gate.
 
 1. **Analyze content and art direction.** Read [input-handling.md](references/input-handling.md), [content-schema.md](references/content-schema.md), [overview-content-coverage.md](references/overview-content-coverage.md), and [visual-quality.md](references/visual-quality.md). Extract the source, create the slide outline, exact infographic copy, a source-section-to-infographic coverage matrix, homepage brief, and topic-specific visual direction. Gate: every essential source section is represented by readable text, terminology and node order are consistent, and art direction comes from the topic.
-2. **Generate and approve the infographic.** Create one AI-illustrated 16:9 visual outline with 4–7 primary nodes, secondary labels when needed, and 2–4 takeaways. When image generation is available, using it is mandatory. Prefer AI imagery plus exact-text correction or overlay. Inspect the final pixels, run the coverage and standalone-understanding tests, and regenerate when either content coverage or visual quality fails. Gate: a 1600×900 image is factually correct, readable, visually rich, and sufficient to explain the whole source at a glance.
-3. **Assemble and validate the HTML.** Read [homepage-layout.md](references/homepage-layout.md). Build the responsive left-outline/right-thumbnail homepage, 8–15 detailed slides, navigation, enlargement dialog, and offline packaging. Run the validators and [quality-checklist.md](references/quality-checklist.md). Delete temporary analysis, JSON, extracted media, prompts, and embedded image files; retain only the final HTML unless requested otherwise.
+2. **Generate and approve the infographic.** Create one complete AI-generated 16:9 visual outline. Before generation, switch text-dense sources to low-text mode: keep the title, 4–5 large primary nodes, and only a few core numbers; move exhaustive rankings, names, examples, and figures to the detailed slides. Generate the whole composed infographic first. If any text is wrong, regenerate or edit the image; never repair it with typography overlays. Inspect the final pixels and run the coverage and standalone-understanding tests. Gate: either a 1600×900 image is fully correct, readable, visually rich, and sufficient to explain the source structure at a glance, or the infographic is explicitly omitted because text accuracy remains unstable.
+3. **Assemble and validate the HTML.** Read [homepage-layout.md](references/homepage-layout.md) and [layout-typography.md](references/layout-typography.md). Build the responsive homepage, 8–15 detailed slides, navigation, and offline packaging. Include the right-side thumbnail and enlargement dialog only when Phase 2 produced an approved infographic. Run the validators and [quality-checklist.md](references/quality-checklist.md). Delete temporary analysis, JSON, extracted media, prompts, and embedded image files; retain only the final HTML unless requested otherwise.
 
 Default to continuous mode: complete all three gates without interrupting the user. When the user asks to review stages, use checkpoint mode and pause after Phase 1 and Phase 2 for approval.
 
@@ -42,11 +42,11 @@ Treat `assets/references/overview-quality-reference.webp` as a quality bar for v
 
 Choose one structure: `process` for operations, `timeline` for events, `comparison` for alternatives, `framework` for system parts, `cause-effect` for impacts and responses, or `overview` for parallel points.
 
-Include a title and one-line positioning statement, 4–7 primary nodes, truthful connectors, and 2–4 bottom takeaways. Use secondary labels inside a node when the source has important subtopics, roles, stages, or application areas that must not disappear. Keep the title to roughly 8–16 Chinese characters and primary node titles to 4–8; keep summaries concise without sacrificing essential coverage. Rework hierarchy rather than deleting important sections when the thumbnail becomes crowded. Follow [overview-content-coverage.md](references/overview-content-coverage.md).
+Include a title and one-line positioning statement, 4–7 primary nodes, truthful connectors, and up to 2–4 bottom takeaways. Use 4–5 large nodes in low-text mode. Keep the title to roughly 8–16 Chinese characters and primary node titles to 4–8; prefer one short supporting line or one core number per node. When the source is text-dense, preserve its essential structure rather than every proper noun or figure in the raster image; place complete rankings, lists, examples, caveats, and exact data in the detailed slides. Follow [overview-content-coverage.md](references/overview-content-coverage.md).
 
-Render the final overview at exactly 1600×900 when practical, and never below 1200 x 675. Mark the homepage image with `data-overview-image` and the enlargement trigger with `data-overview-enlarge`. Use a meaningful `alt`; never add a hidden or one-pixel image to satisfy validation. If generated text is inaccurate, regenerate or create a low-text illustrated plate and overlay verified typography. Do not abandon the AI-created visual layer merely to fix text.
+Render the final overview at exactly 1600×900 when practical, and never below 1200 x 675. Mark the homepage image with `data-overview-image` and the enlargement trigger with `data-overview-enlarge`. Use a meaningful `alt`; never add a hidden or one-pixel image to satisfy validation. If generated text is inaccurate, regenerate the complete infographic or edit the generated image. Do not create a low-text or text-free plate for later typography overlay, and do not add programmatic text layers.
 
-If image generation is unavailable, stop before authoring the infographic, explain that the visual result would be downgraded, and ask whether a deterministic fallback is acceptable. Use a fully programmatic infographic only after explicit user approval or when the user specifically requests that style.
+If text remains inaccurate after regeneration or image editing, do not present an infographic. Continue with a text-only homepage, omit the overview image and enlargement control, and mark the homepage with `data-overview-omitted="text-instability"`. Follow the same omission path when image generation is unavailable. Never substitute a fully programmatic infographic, deterministic diagram, HTML card collage, or typography overlay.
 
 Derive the visual direction from topic, tone, audience, purpose, and recurring imagery. Adjust palette, contrast, typography, illustration medium, card geometry, texture, and connector style. Never reuse a previous style without re-analysis.
 
@@ -54,12 +54,13 @@ Derive the visual direction from topic, tone, audience, purpose, and recurring i
 
 - Produce one directly openable HTML with embedded CSS, JavaScript, course data, and essential media.
 - Do not require a server, external font, CDN, or network request for normal viewing.
-- Provide homepage, the required raster overview, enlargement dialog, chapter access, previous/next, progress, fullscreen, keyboard arrows, and touch swipe.
-- On desktop, use a two-column homepage with the concise outline on the left and the 16:9 overview thumbnail on the right. On narrow screens, switch to one column and place the overview before the outline. Follow [homepage-layout.md](references/homepage-layout.md).
+- Provide homepage, chapter access, previous/next, progress, fullscreen, keyboard arrows, and touch swipe. When an approved raster overview exists, also provide its enlargement dialog.
+- When an approved overview exists, use a two-column desktop homepage with the concise outline on the left and the 16:9 thumbnail on the right. On narrow screens, switch to one column and place the overview before the outline. When the overview is omitted, use a text-only homepage. Follow [homepage-layout.md](references/homepage-layout.md).
 - Mark the homepage wrapper with `data-home-layout` and its concise outline block with `data-home-outline` so the required information architecture can be validated.
-- Put the actual overview data URI directly on an `<img data-overview-image>` in the homepage. Reuse that exact image in the enlargement dialog; do not use a placeholder, hidden pixel, CSS-only substitute, or unrelated image.
+- When present, put the actual overview data URI directly on an `<img data-overview-image>` in the homepage and reuse that exact image in the enlargement dialog. When omitted, include neither the image nor the enlargement trigger; use `data-overview-omitted="text-instability"` on the homepage wrapper.
 - Make the top-left logo and short title one keyboard-accessible control that returns home from every slide.
 - Add meaningful labels, visible focus, adequate contrast, and `prefers-reduced-motion` handling.
+- Keep page-type classes scoped: when the outer frame and inner component share a name such as `cards`, `steps`, or `example`, target the inner component with a direct-child selector. Never let the outer frame become the component grid.
 - Escape source text. Render unknown page types through a safe fallback and report them.
 - Keep source attribution and uncertainty or time-sensitivity notices when relevant.
 
@@ -76,7 +77,7 @@ Natural-language style requests override defaults. From visual references, borro
 
 ## Output and reporting
 
-Return the clickable absolute path to the HTML, selected style, infographic production method (`AI-generated`, `AI + exact-text overlay`, or approved fallback), slide count, source timestamp where relevant, and unresolved uncertainty. State that temporary JSON was removed. Do not leave copied generation assets after embedding unless requested.
+Return the clickable absolute path to the HTML, selected style, infographic status (`AI-generated` or `omitted: text instability`), slide count, source timestamp where relevant, and unresolved uncertainty. State that temporary JSON was removed. Do not leave copied generation assets after embedding unless requested.
 
 ## Resources
 
@@ -84,6 +85,7 @@ Return the clickable absolute path to the HTML, selected style, infographic prod
 - Read [content-schema.md](references/content-schema.md) before course-data work.
 - Read [workflow-phases.md](references/workflow-phases.md) before starting any conversion.
 - Read [homepage-layout.md](references/homepage-layout.md) before assembling the HTML.
+- Read [layout-typography.md](references/layout-typography.md) before rendering slide headings, cards, steps, examples, warnings, or summaries.
 - Read [quality-checklist.md](references/quality-checklist.md) before delivery.
 - Read [visual-quality.md](references/visual-quality.md) before generating and judging the overview infographic.
 - Read [overview-content-coverage.md](references/overview-content-coverage.md) before finalizing infographic copy and again during visual QA.
