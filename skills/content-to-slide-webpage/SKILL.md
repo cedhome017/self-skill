@@ -64,6 +64,10 @@ Derive the visual direction from topic, tone, audience, purpose, and recurring i
 - Escape source text. Render unknown page types through a safe fallback and report them.
 - Keep source attribution and uncertainty or time-sensitivity notices when relevant.
 
+## Focus enlargement
+
+When assembling or updating the HTML, read [focus-enlargement.md](references/focus-enlargement.md). Make key teaching blocks open a readable focus dialog, and make instructional images open a high-magnification viewer with zoom and pan. These features are required for applicable blocks and images, including the approved homepage overview; omitting the overview does not disable enlargement for other content. The baseline template may need these interactions added before delivery.
+
 ## Style controls
 
 Keep content independent from presentation. Apply styles in this order:
