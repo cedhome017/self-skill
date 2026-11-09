@@ -1,0 +1,4 @@
+interface:
+  display_name: "內容分析與簡報製作"
+  short_description: "分析來源並輸出 Markdown、PPTX、資訊圖或三種互動簡報網頁"
+  default_prompt: "Use $analyze-and-present-content to analyze the text, file, or link I provide and guide me to the right output."
